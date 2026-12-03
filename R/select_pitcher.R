@@ -11,7 +11,7 @@ select_pitcher <- function(data, pitcher) {
   }
 
   if (!"Pitcher" %in% names(data)) {
-    stop("Dataset must contain a Pitcher column.")
+    stop("dataset must contain a Pitcher column.")
   }
 
   pitcher <- trimws(pitcher)
