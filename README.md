@@ -18,21 +18,22 @@ devtools::install_github("nickalex1/PitcherAnalytics")
 
 ## Example
 
-Load the package and the sample Trackman dataset provided from an exhibition game.
-Use the pitch arsenal function to find the average shape from every pitcher that
-pitched in the exhibition game.
+Load the package and the sample Trackman dataset provided from an exhibition 
+game. Use the select_pitcher function to select a pitcher who appeared in the
+exhibition game. Use the pitch_arsenal function to find the pitch metrics from 
+that pitcher during the exhibition game.
 
 ``` r
 library(PitcherAnalytics)
-data("sample_game")
-pitch_arsenal(sample_game)
+tweedy_data <- select_pitcher(sample_game, "Tweedy, Brisen")
+pitch_arsenal(tweedy_data)
 ```
 
 ## AI Use Statement
 
 The AI tool ChatGPT was used for guidance with the outline of the project and 
-for troubleshooting that appeared within technical aspects of the documentation 
-and package checks. I researched many previous packages, developed the idea for 
-the package, originated the functions, created the functions, wrote and 
-troubleshooted the code, built the S3 class, wrote the documentation, and made 
-all other decisions and writing.
+for troubleshooting that appeared within technical aspects of the documentation,
+package checks, and pushing the project to GitHub. I researched many previous 
+packages, developed the idea for the package, originated and created the 
+functions, wrote and troubleshooted the code, built the S3 class, wrote the 
+documentation, and made all other decisions and writing.
