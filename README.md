@@ -13,7 +13,7 @@ You can install the development version of PitcherAnalytics like so:
 
 ``` r
 install.packages("devtools")
-devtools::install_github("YOUR_GITHUB_USERNAME/PitcherAnalytics")
+devtools::install_github("nickalex1/PitcherAnalytics")
 ```
 
 ## Example
