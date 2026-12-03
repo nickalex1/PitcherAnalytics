@@ -1,5 +1,5 @@
 #' A 2d visualization of release points color coded by pitch type using release side and release height values.
-#' @param data from rea Trackman or pitch-tracking dataset
+#' @param data from a Trackman or pitch-tracking dataset
 #' @return ggplot visualization showing pitch release points
 #' @export
 
