@@ -1,0 +1,25 @@
+Package: PitcherAnalytics
+Type: Package
+Title: Baseball Pitcher Analytics
+Version: 0.1.0
+Authors@R: c(
+    person(
+      "Nicholas", "Alex",
+      email = "nalex@usf.edu",
+      role = c("aut", "cre")
+    )
+  )
+Description: This package provides functions for analyzing baseball pitcher
+    performances and trends using baseball game pitch tracking .csv files, 
+    including pitch arsenal summaries, pitch usage mixes, a pitch movement plot 
+    visualization, and 2d and 3d release point visualizations.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Imports: 
+    dplyr,
+    ggplot2,
+    plotly
+Depends: 
+    R (>= 3.5)
+Config/roxygen2/version: 8.1.2

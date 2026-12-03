@@ -1,0 +1,10 @@
+## code to prepare `DATASET` dataset goes here
+
+library(readr)
+
+sample_game <- read_csv(
+  "data/20261016-SteinbrennerField-2_unverified.csv",
+  col_types = cols(.default = col_character())
+)
+
+usethis::use_data(sample_game, overwrite = TRUE)
