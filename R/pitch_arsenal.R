@@ -10,10 +10,10 @@ pitch_arsenal <- function(data) {
     dplyr::group_by(AutoPitchType) |>
     dplyr::summarise(
       Pitches = dplyr::n(),
-      Avg_Velo = mean(as.numeric(RelSpeed), na.rm = TRUE),
-      Max_Velo = max(as.numeric(RelSpeed), na.rm = TRUE),
-      Avg_IVB = mean(as.numeric(InducedVertBreak), na.rm = TRUE),
-      Avg_HB = mean(as.numeric(HorzBreak), na.rm = TRUE),
+      Avg_Velo = mean(RelSpeed, na.rm = TRUE),
+      Max_Velo = max(RelSpeed, na.rm = TRUE),
+      Avg_IVB = mean(InducedVertBreak, na.rm = TRUE),
+      Avg_HB = mean(HorzBreak, na.rm = TRUE),
       .groups = "drop"
     ) |>
     dplyr::arrange(dplyr::desc(Pitches))

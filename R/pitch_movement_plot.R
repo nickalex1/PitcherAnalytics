@@ -7,8 +7,8 @@
 pitch_movement_plot <- function(data) {
 
   ggplot2::ggplot(data, ggplot2::aes(
-    x = as.numeric(HorzBreak),
-    y = as.numeric(InducedVertBreak),
+    x = HorzBreak,
+    y = InducedVertBreak,
     color = AutoPitchType
   )) +
     ggplot2::geom_point(size = 3) +

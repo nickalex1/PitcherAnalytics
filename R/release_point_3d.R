@@ -8,9 +8,9 @@ release_point_3d <- function(data) {
   avg_data <- data |>
     dplyr::group_by(AutoPitchType) |>
     dplyr::summarise(
-      RelSide = mean(as.numeric(RelSide), na.rm = TRUE),
-      RelHeight = mean(as.numeric(RelHeight), na.rm = TRUE),
-      Extension = mean(as.numeric(Extension), na.rm = TRUE),
+      RelSide = mean(RelSide, na.rm = TRUE),
+      RelHeight = mean(RelHeight, na.rm = TRUE),
+      Extension = mean(Extension, na.rm = TRUE),
       .groups = "drop"
     ) |>
     dplyr::filter(

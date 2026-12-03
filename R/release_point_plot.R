@@ -5,30 +5,18 @@
 
 release_point_plot <- function(data) {
 
-  pitcher_hand <- unique(stats::na.omit(data$PitcherThrows))
-
-  if (pitcher_hand == "Right") {
-    x_limits <- c(0, 3)
-  } else {
-    x_limits <- c(-3, 0)
-  }
-
   ggplot2::ggplot(data, ggplot2::aes(
-    x = as.numeric(RelSide),
-    y = as.numeric(RelHeight),
+    x = RelSide,
+    y = RelHeight,
     color = AutoPitchType
   )) +
     ggplot2::geom_point(size = 3) +
-    ggplot2::scale_x_continuous(
-      limits = x_limits,
-      breaks = seq(x_limits[1], x_limits[2], by = 0.5)
-    ) +
-    ggplot2::scale_y_continuous(
-      limits = c(3.5, 6.5),
-      breaks = seq(3.5, 6.5, by = 0.5)
+    ggplot2::facet_wrap(
+      ~PitcherThrows,
+      scales = "free_x"
     ) +
     ggplot2::labs(
-      title = "Pitch Release Point",
+      title = "Pitch Release Point by Pitcher Handedness",
       x = "Release Side (feet)",
       y = "Release Height (feet)",
       color = "Pitch Type"
