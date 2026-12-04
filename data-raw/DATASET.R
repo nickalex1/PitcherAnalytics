@@ -7,7 +7,8 @@ sample_game <- read_csv(
   col_types = cols(.default = col_character())
 )
 
-#Edit: convert the numbers only once here so the dataset is easier to use
+#Edit: convert the numbers only once here so the dataset is easier to use.
+#Will no longer call for as.numeric() on multiple functions
 sample_game <- readr::type_convert(sample_game)
 
 

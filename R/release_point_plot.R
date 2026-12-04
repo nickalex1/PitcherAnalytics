@@ -11,9 +11,18 @@ release_point_plot <- function(data) {
     color = AutoPitchType
   )) +
     ggplot2::geom_point(size = 3) +
+    ggplot2::geom_vline(
+      xintercept = 0,
+      color = "black",
+      linewidth = .6
+    ) +
     ggplot2::facet_wrap(
       ~PitcherThrows,
       scales = "free_x"
+    ) +
+    ggplot2::coord_cartesian(
+      xlim = c(-4, 4),
+      ylim = c(3.5, 7)
     ) +
     ggplot2::labs(
       title = "Pitch Release Point by Pitcher Handedness",
