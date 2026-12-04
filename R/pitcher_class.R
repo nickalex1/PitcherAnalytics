@@ -9,13 +9,25 @@ pitcher_class <- function(data) {
     stop("data must be a data frame.")
   }
 
-  structure(
-    data,
-    class = c("pitcher_analytics", class(data))
-  )
+pitcher_name <- unique(data$Pitcher)[1]
+pitcher_hand <- if ("PitcherThrows" %in% names(data)) {
+  unique(data$PitcherThrows)[1]
 }
 
-#' Print a pitcher analytics report as an S3 object
+structure(
+  list(
+    name = pitcher_name,
+    hand = pitcher_hand,
+    arsenal = pitch_arsenal(data),
+    usage = pitch_usage(data),
+    data = data
+  ),
+  class = "pitcher_analytics"
+)
+}
+
+
+#' Print a pitcher analytics summary report as an S3 object
 #' @param x a pitcher_analytics object
 #' @param ... further arguments necessary
 #' @return the original object invisible
@@ -23,9 +35,16 @@ pitcher_class <- function(data) {
 
 print.pitcher_analytics <- function(x, ...) {
 
-  cat("Pitcher Analytics Object\n")
-  cat("Number of pitches:", nrow(x), "\n")
-  cat("Number of pitch types:", length(unique(x$AutoPitchType)), "\n")
+  cat("Pitcher Analytics Summary\n")
+  cat("Pitcher:", x$name, "\n")
+  cat("Handedness:", x$hand, "\n")
+  cat("Pitch Count:", nrow(x$data), "\n\n")
+
+  cat("Pitch Arsenal:\n")
+  print(x$arsenal)
+
+  cat("\nPitch Usage:\n")
+  print(x$usage)
 
   invisible(x)
 }

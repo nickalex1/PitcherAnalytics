@@ -36,4 +36,5 @@ for troubleshooting that appeared within technical aspects of the documentation,
 package checks, and pushing the project to GitHub. I researched many previous 
 packages, developed the idea for the package, originated and created the 
 functions, wrote and troubleshooted the code, built the S3 class, wrote the 
-documentation, and made all other decisions and writing.
+documentation, and made all other decisions and writing. Updates have since
+been made to the project following Dr. Friedman's suggestions and feedback.
